@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATU DAN BATU AI</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#080b12;
+  color:#eef3ff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+header{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #202b3c;
+  background:#0c111b;
+}
+
+.logo{
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo span{color:#329bff}
+
+.status{
+  color:#53d9a0;
+  font-size:11px;
+  background:#10291f;
+  padding:9px 13px;
+  border-radius:20px;
+}
+
+main{
+  width:92%;
+  max-width:1150px;
+  margin:35px auto;
+}
+
+.hero{
+  margin-bottom:30px;
+}
+
+.hero small{
+  color:#399dff;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.hero h1{
+  font-size:32px;
+  margin:12px 0;
+}
+
+.hero p{
+  color:#8290a5;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:20px;
+}
+
+.panel{
+  background:#101722;
+  border:1px solid #253247;
+  border-radius:15px;
+  padding:20px;
+  min-width:0;
+}
+
+.panel-title{
+  font-size:15px;
+  margin-bottom:18px;
+}
+
+.upload{
+  border:1px dashed #3c587a;
+  background:#0b1421;
+  min-height:190px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  cursor:pointer;
+  text-align:center;
+  padding:20px;
+}
+
+.upload:hover{
+  border-color:#399dff;
+  background:#101e31;
+}
+
+.upload .symbol{
+  font-size:35px;
+  color:#399dff;
+}
+
+.upload p{
+  font-size:13px;
+  color:#91a0b5;
+}
+
+.upload input{display:none}
+
+.preview{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+
+.preview-box{
+  background:#080e18;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #263449;
+  min-width:0;
+}
+
+.preview-label{
+  padding:10px;
+  font-size:11px;
+  color:#9eb0c9;
+  border-bottom:1px solid #263449;
+}
+
+.preview-image{
+  height:160px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:#53647b;
+  font-size:12px;
+}
+
+.preview-image img,
+.preview-image canvas{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.info{
+  color:#8290a5;
+  font-size:11px;
+  margin-top:12px;
+  line-height:1.6;
+}
+
+.control{
+  margin-bottom:23px;
+}
+
+.control label{
+  display:block;
+  font-size:13px;
+  margin-bottom:10px;
+  color:#bdc9d9;
+}
+
+select{
+  width:100%;
+  padding:13px;
+  background:#0b1421;
+  color:white;
+  border:1px solid #2a3a51;
+  border-radius:8px;
+  outline:none;
+}
+
+select:focus{
+  border-color:#399dff;
+}
+
+.quality-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.quality-btn{
+  background:#0b1421;
+  border:1px solid #2b3a50;
+  color:#aebbd0;
+  padding:12px 4px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.quality-btn.active{
+  border-color:#399dff;
+  color:#fff;
+  background:#12345a;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:#399dff;
+}
+
+.range-info{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#8495ab;
+  margin-top:8px;
+}
+
+.btn{
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:15px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(100deg,#1475e8,#26a5ff);
+  font-size:14px;
+}
+
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.download{
+  margin-top:10px;
+  background:#172638;
+  border:1px solid #31506d;
+}
+
+.progress{
+  margin-top:15px;
+  height:6px;
+  background:#202d40;
+  border-radius:10px;
+  overflow:hidden;
+  display:none;
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:#399dff;
+  transition:width .2s;
+}
+
+.message{
+  font-size:12px;
+  color:#8da0b9;
+  text-align:center;
+  margin-top:13px;
+  min-height:18px;
+}
+
+footer{
+  text-align:center;
+  color:#596b83;
+  font-size:11px;
+  padding:35px 10px;
+}
+
+@media(max-width:750px){
+  .workspace{
+    grid-template-columns:1fr;
+  }
+  .hero h1{
+    font-size:26px;
+  }
+  main{
+    margin-top:25px;
+  }
+}
+
+@media(max-width:380px){
+  .preview{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WATU DAN BATU <span>AI</span></div>
+  <div class="status">● SYSTEM READY</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>IMAGE ENHANCEMENT STUDIO</small>
+  <h1>Enhance Your Images.</h1>
+  <p>
+    Tingkatkan resolusi gambar dengan workspace
+    modern dan pengaturan kualitas yang fleksibel.
+  </p>
+</section>
+
+<div class="workspace">
+
+<section class="panel">
+
+  <h3 class="panel-title">01 / SOURCE IMAGE</h3>
+
+  <label class="upload" for="fileInput">
+    <div class="symbol">＋</div>
+    <strong>Upload Your Image</strong>
+    <p>Pilih gambar dari galeri perangkat kamu</p>
+    <p>JPG · PNG · WEBP</p>
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+  </label>
+
+  <div class="preview">
+
+    <div class="preview-box">
+      <div class="preview-label">ORIGINAL</div>
+      <div class="preview-image" id="before">
+        Belum ada gambar
+      </div>
+    </div>
+
+    <div class="preview-box">
+      <div class="preview-label">ENHANCED</div>
+      <div class="preview-image" id="after">
+        Hasil akan muncul di sini
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info" id="fileInfo">
+    Menunggu gambar untuk diproses.
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h3 class="panel-title">02 / ENHANCEMENT CONTROL</h3>
+
+  <div class="control">
+    <label>OUTPUT RESOLUTION</label>
+    <div class="quality-grid">
+      <button class="quality-btn" data-quality="1920">1080p</button>
+      <button class="quality-btn" data-quality="2560">2K</button>
+      <button class="quality-btn active" data-quality="3840">4K</button>
+      <button class="quality-btn" data-quality="5760">6K</button>
+      <button class="quality-btn" data-quality="7680">8K</button>
+    </div>
+  </div>
+
+  <div class="control">
+    <label>FRAME RATE / VIDEO PRESET</label>
+    <select id="fps">
+      <option>24 FPS</option>
+      <option>30 FPS</option>
+      <option>48 FPS</option>
+      <option selected>60 FPS</option>
+      <option>90 FPS</option>
+    </select>
+    <div class="info">
+      FPS adalah pengaturan untuk video.
+      Tidak mengubah gambar diam.
+    </div>
+  </div>
+
+  <div class="control">
+    <label>SHARPNESS</label>
+    <input type="range" id="sharp" min="0" max="100" value="35">
+    <div class="range-info">
+      <span>Soft</span>
+      <span id="sharpValue">35%</span>
+    </div>
+  </div>
+
+  <div class="control">
+    <label>CONTRAST</label>
+    <input type="range" id="contrast" min="50" max="160" value="110">
+    <div class="range-info">
+      <span>Natural</span>
+      <span id="contrastValue">110%</span>
+    </div>
+  </div>
+
+  <div class="control">
+    <label>COLOR SATURATION</label>
+    <input type="range" id="saturation" min="50" max="160" value="110">
+    <div class="range-info">
+      <span>Soft</span>
+      <span id="satValue">110%</span>
+    </div>
+  </div>
+
+  <button class="btn" id="enhanceBtn" disabled>
+    ✦ ENHANCE IMAGE
+  </button>
+
+  <div class="progress" id="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="message" id="message">
+    Upload gambar untuk memulai.
+  </div>
+
+  <button class="btn download" id="downloadBtn" disabled>
+    ↓ DOWNLOAD RESULT
+  </button>
+
+</section>
+
+</div>
+</main>
+
+<footer>
+  WATU DAN BATU AI · IMAGE ENHANCEMENT STUDIO<br><br>
+  Built for creative quality.
+</footer>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const before = document.getElementById("before");
+const after = document.getElementById("after");
+const enhanceBtn = document.getElementById("enhanceBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const message = document.getElementById("message");
+const progress = document.getElementById("progress");
+const progressBar = document.getElementById("progressBar");
+
+let originalImage = null;
+let selectedQuality = 3840;
+let resultCanvas = null;
+
+const sharp = document.getElementById("sharp");
+const contrast = document.getElementById("contrast");
+const saturation = document.getElementById("saturation");
+
+document.querySelectorAll(".quality-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".quality-btn").forEach(b=>{
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    selectedQuality = Number(button.dataset.quality);
+    resultCanvas = null;
+    downloadBtn.disabled = true;
+    after.textContent = "Hasil akan muncul di sini";
+    message.textContent = "Resolusi dipilih. Silakan enhance kembali.";
+  });
+});
+
+function updateRange(){
+  document.getElementById("sharpValue").textContent = sharp.value+"%";
+  document.getElementById("contrastValue").textContent = contrast.value+"%";
+  document.getElementById("satValue").textContent = saturation.value+"%";
+
+  resultCanvas = null;
+  downloadBtn.disabled = true;
+}
+
+sharp.addEventListener("input",updateRange);
+contrast.addEventListener("input",updateRange);
+saturation.addEventListener("input",updateRange);
+
+fileInput.addEventListener("change",event=>{
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    message.textContent = "Format file tidak didukung.";
+    return;
+  }
+
+  if(file.size > 25*1024*1024){
+    message.textContent = "Ukuran gambar maksimal 25 MB.";
+    fileInput.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = e=>{
+    const img = new Image();
+
+    img.onload = ()=>{
+      originalImage = img;
+      resultCanvas = null;
+
+      before.innerHTML = "";
+      after.textContent = "Hasil akan muncul di sini";
+
+      const previewImage = document.createElement("img");
+      previewImage.src = img.src;
+      before.appendChild(previewImage);
+
+      document.getElementById("fileInfo").textContent =
+        "Nama: "+file.name+
+        " | Ukuran: "+img.naturalWidth+
+        " × "+img.naturalHeight;
+
+      enhanceBtn.disabled = false;
+      downloadBtn.disabled = true;
+
+      message.textContent = "Gambar berhasil dimuat.";
+    };
+
+    img.onerror = ()=>{
+      message.textContent = "Gambar gagal dibuka.";
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+enhanceBtn.addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  enhanceBtn.disabled = true;
+  downloadBtn.disabled = true;
+
+  progress.style.display = "block";
+  progressBar.style.width = "15%";
+  message.textContent = "Menyiapkan pemrosesan gambar...";
+
+  setTimeout(()=>{
+    try{
+      const canvas = document.createElement("canvas");
+
+      const maxSize = selectedQuality;
+      const ratio = Math.min(
+        maxSize / originalImage.naturalWidth,
+        maxSize / originalImage.naturalHeight
+      );
+
+      const width = Math.max(
+        1,Math.round(originalImage.naturalWidth*ratio)
+      );
+
+      const height = Math.max(
+        1,Math.round(originalImage.naturalHeight*ratio)
+      );
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+
+      if(!ctx) throw new Error("Canvas tidak tersedia.");
+
+      progressBar.style.width = "45%";
+      message.textContent = "Memproses resolusi...";
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      const sharpValue = Number(sharp.value);
+      const contrastValue = Number(contrast.value);
+      const saturationValue = Number(saturation.value);
+
+      const brightness = 100 + sharpValue*0.04;
+
+      ctx.filter =
+        "contrast("+contrastValue+"%) "+
+        "saturate("+saturationValue+"%) "+
+        "brightness("+brightness+"%)";
+
+      ctx.drawImage(originalImage,0,0,width,height);
+
+      ctx.filter = "none";
+
+      progressBar.style.width = "85%";
+      message.textContent = "Menyelesaikan hasil...";
+
+      resultCanvas = canvas;
+
+      after.innerHTML = "";
+      after.appendChild(canvas);
+
+      progressBar.style.width = "100%";
+
+      message.textContent =
+        "Selesai! "+width+" × "+height+" piksel.";
+
+      downloadBtn.disabled = false;
+      enhanceBtn.disabled = false;
+
+    }catch(error){
+      message.textContent =
+        "Pemrosesan gagal: "+error.message;
+
+      enhanceBtn.disabled = false;
+      resultCanvas = null;
+    }
+  },150);
+});
+
+downloadBtn.addEventListener("click",()=>{
+  if(!resultCanvas) return;
+
+  message.textContent = "Menyiapkan file...";
+
+  resultCanvas.toBlob(/** @param {Blob|null} blob */ function(blob){
+
+  if(!blob){
+    message.textContent = "Gagal membuat file.";
+    return;
+  }
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "WATU-DAN-BATU-AI-HD.png";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(function(){
+    URL.revokeObjectURL(url);
+  },30000);
+
+  message.textContent = "File berhasil disiapkan!";
+
+}, "image/png");
+  });
+
+</script>
+
+</body>
+</html>
